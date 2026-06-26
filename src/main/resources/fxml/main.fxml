@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.fx.MainController"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ═══════════════════════════════════════════════
+         LEFT  ─  Navigation Sidebar
+         ═══════════════════════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" minWidth="220">
+
+            <!-- Logo -->
+            <Label text="🎓 UniReg System" styleClass="sidebar-logo"/>
+
+            <Separator/>
+
+            <!-- Navigation buttons -->
+            <Button fx:id="btnLookup"
+                    text="🔍   Student Lookup"
+                    styleClass="nav-btn"
+                    onAction="#showStudentLookup"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnEnroll"
+                    text="📚   Enroll in Course"
+                    styleClass="nav-btn"
+                    onAction="#showEnroll"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnGrade"
+                    text="✏️   Submit Grade"
+                    styleClass="nav-btn"
+                    onAction="#showGrade"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnTranscript"
+                    text="📜   Transcript"
+                    styleClass="nav-btn"
+                    onAction="#showTranscript"
+                    maxWidth="Infinity"/>
+
+            <!-- Push version to bottom -->
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+            <Label text="v1.0  •  Oracle XE" styleClass="sidebar-version"/>
+
+        </VBox>
+    </left>
+
+    <!-- ═══════════════════════════════════════════════
+         CENTER  ─  Dynamic Content Area
+         ═══════════════════════════════════════════════ -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+    <!-- ═══════════════════════════════════════════════
+         BOTTOM  ─  Status Bar
+         ═══════════════════════════════════════════════ -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="6" alignment="CENTER_LEFT">
+            <Label text="●" styleClass="status-dot"/>
+            <Label fx:id="statusLabel" text="Connected to Oracle XE" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

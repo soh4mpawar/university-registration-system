@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.fx.TranscriptController"
+      spacing="18" alignment="TOP_LEFT">
+
+    <!-- Title -->
+    <Label text="Academic Transcript" styleClass="page-title"/>
+    <Label text="View a student's full academic record with cumulative GPA."
+           styleClass="label-muted"/>
+
+    <!-- Search row -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="tfStudentId"
+                   promptText="Enter Student ID  (e.g. S001)"
+                   prefWidth="300" prefHeight="34"/>
+        <Button text="Load Transcript"
+                styleClass="btn-search"
+                onAction="#onLoad"
+                defaultButton="true"/>
+    </HBox>
+
+    <!-- ── Student header card ── -->
+    <HBox fx:id="headerCard" styleClass="card" spacing="40"
+          alignment="CENTER_LEFT"
+          managed="false" visible="false">
+
+        <!-- Student info grid -->
+        <GridPane hgap="14" vgap="8">
+
+            <Label text="Student" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label fx:id="lblName" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="ID" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label fx:id="lblStudentId" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Department" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label fx:id="lblDept" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Total Credits" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Label fx:id="lblCredits" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        </GridPane>
+
+        <!-- GPA badge (right side) -->
+        <VBox alignment="CENTER" spacing="4">
+            <Label text="CUM. GPA" styleClass="info-key"/>
+            <Label fx:id="lblGpa" text="—" styleClass="info-value-accent"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- ── Transcript table ── -->
+    <TableView fx:id="tableTranscript"
+               managed="false" visible="false"
+               VBox.vgrow="ALWAYS"
+               placeholder="${placeholderLabel}">
+
+        <columns>
+
+            <TableColumn fx:id="colYear"     text="Year"     prefWidth="55"  minWidth="55"/>
+            <TableColumn fx:id="colSemester" text="Semester" prefWidth="80"  minWidth="70"/>
+            <TableColumn fx:id="colCourse"   text="Course"   prefWidth="80"  minWidth="70"/>
+            <TableColumn fx:id="colTitle"    text="Title"    prefWidth="200" minWidth="140"/>
+            <TableColumn fx:id="colCredits"  text="Cr"       prefWidth="40"  minWidth="40"/>
+            <TableColumn fx:id="colGrade"    text="Grade"    prefWidth="110" minWidth="90"/>
+            <TableColumn fx:id="colPts"      text="Pts"      prefWidth="55"  minWidth="45"/>
+            <TableColumn fx:id="colCumGpa"   text="Cum GPA"  prefWidth="80"  minWidth="70"/>
+
+        </columns>
+
+    </TableView>
+
+    <!-- ── Error label ── -->
+    <Label fx:id="lblError" styleClass="result-error"
+           managed="false" visible="false" wrapText="true"/>
+
+</VBox>

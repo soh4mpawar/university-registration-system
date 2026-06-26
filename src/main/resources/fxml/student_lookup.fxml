@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.fx.StudentLookupController"
+      spacing="20" alignment="TOP_LEFT"
+      maxWidth="680">
+
+    <!-- Title -->
+    <Label text="Student Lookup" styleClass="page-title"/>
+    <Label text="Search for a student by their unique student ID."
+           styleClass="label-muted"/>
+
+    <!-- Search row -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="tfStudentId"
+                   promptText="Enter Student ID  (e.g. S001)"
+                   prefWidth="300" prefHeight="34"/>
+        <Button text="Search"
+                styleClass="btn-search"
+                onAction="#onSearch"
+                defaultButton="true"/>
+    </HBox>
+
+    <!-- ── Result card (shown after successful search) ── -->
+    <VBox fx:id="resultCard" styleClass="card" spacing="16"
+          managed="false" visible="false" maxWidth="540">
+
+        <Label text="STUDENT RECORD" styleClass="label-muted"/>
+
+        <GridPane hgap="12" vgap="10">
+
+            <!-- Row 0: Student ID -->
+            <Label text="Student ID" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label fx:id="lblStudentId" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <!-- Row 1: Name -->
+            <Label text="Full Name" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label fx:id="lblName" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <!-- Row 2: Department -->
+            <Label text="Department" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label fx:id="lblDept" styleClass="info-value"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <!-- Row 3: Credits -->
+            <Label text="Credits Earned" styleClass="info-key"
+                   GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <Label fx:id="lblCredits" styleClass="info-value-accent"
+                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        </GridPane>
+    </VBox>
+
+    <!-- ── Error label ── -->
+    <Label fx:id="lblError" styleClass="result-error"
+           managed="false" visible="false" wrapText="true"/>
+
+</VBox>

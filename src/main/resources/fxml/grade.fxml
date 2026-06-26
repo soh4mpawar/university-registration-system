@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.fx.GradeController"
+      spacing="20" alignment="TOP_LEFT"
+      maxWidth="680">
+
+    <!-- Title -->
+    <Label text="Submit / Update Grade" styleClass="page-title"/>
+    <Label text="Assign or update a grade for an enrolled student. The credit trigger fires automatically."
+           styleClass="label-muted"/>
+
+    <!-- Form card -->
+    <VBox styleClass="card" spacing="16" maxWidth="520">
+
+        <Label text="GRADE ENTRY" styleClass="label-muted"/>
+
+        <GridPane hgap="14" vgap="12">
+
+            <!-- Student ID -->
+            <Label text="Student ID" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfStudentId"
+                       promptText="e.g. S001"
+                       prefWidth="260" prefHeight="34"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <!-- Course ID -->
+            <Label text="Course ID" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="tfCourseId"
+                       promptText="e.g. CS101"
+                       prefWidth="260" prefHeight="34"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <!-- Section ID -->
+            <Label text="Section ID" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="tfSecId"
+                       promptText="e.g. 1"
+                       prefWidth="260" prefHeight="34"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <!-- Semester -->
+            <Label text="Semester" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <ComboBox fx:id="cbSemester"
+                      prefWidth="260" prefHeight="34"
+                      GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <!-- Year -->
+            <Label text="Year" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="tfYear"
+                       promptText="e.g. 2025"
+                       prefWidth="260" prefHeight="34"
+                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <!-- Grade -->
+            <Label text="Grade" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <ComboBox fx:id="cbGrade"
+                      promptText="Select grade…"
+                      prefWidth="260" prefHeight="34"
+                      GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        </GridPane>
+
+        <!-- Action button -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <VBox.margin><Insets top="4"/></VBox.margin>
+            <Button text="✓  Submit Grade"
+                    styleClass="btn-primary"
+                    onAction="#onSubmit"/>
+        </HBox>
+
+    </VBox>
+
+    <!-- Result message -->
+    <Label fx:id="lblResult"
+           wrapText="true" maxWidth="520"
+           managed="false" visible="false"/>
+
+</VBox>
