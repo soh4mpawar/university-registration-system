@@ -1,0 +1,24 @@
+# Compiled Java bytecode
+*.class
+
+# Maven build output
+target/
+
+# Environment / secrets (never commit credentials)
+.env
+.env.*
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
